@@ -1,0 +1,29 @@
+{
+  "generatedAt": "2026-12-20",
+  "archives": [
+    {
+      "title": "小AI",
+      "archive": "xiaoai-source.zip",
+      "encoded": "xiaoai-source.txt",
+      "bytes": 18894,
+      "files": 10,
+      "sha256": "97a2a09830566f1f5b76c60277d3294406103fdba3020e8b802b898d28ca7065"
+    },
+    {
+      "title": "东软肉类食品溯源平台",
+      "archive": "traceability-source.zip",
+      "encoded": "traceability-source.txt",
+      "bytes": 1835049,
+      "files": 98,
+      "sha256": "97b3f23701ef8ece2577375f1c547423c74ce8a03cd84200c38ccdcb647f375b"
+    },
+    {
+      "title": "云织非遗",
+      "archive": "yunzhi-source.zip",
+      "encoded": "yunzhi-source.txt",
+      "bytes": 1922142,
+      "files": 36,
+      "sha256": "c454a604c9bfd09a2d072acd0b6f035fba357a436dc8fa9028c403b3ce8884f8"
+    }
+  ]
+}

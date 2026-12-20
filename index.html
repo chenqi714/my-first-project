@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="陈琪的面试项目展示：AI 非遗定制、肉类食品溯源平台与规则聊天机器人。" />
+  <title>陈琪 · 面试项目展示</title>
+  <style>
+    :root {
+      --bg: #f5f7f6;
+      --surface: #ffffff;
+      --text: #14231d;
+      --muted: #62736c;
+      --primary: #1f7a54;
+      --primary-soft: #e7f4ee;
+      --accent: #0f5f47;
+      --border: #dce8e2;
+      --shadow: 0 12px 32px rgba(24, 66, 51, 0.09);
+      --radius: 18px;
+      --code-bg: #10231c;
+      --code-text: #d9f2e5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { font-weight: 700; font-size: 18px; letter-spacing: 0.5px; }
+    .brand span { color: var(--primary); }
+    .nav a.btn {
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .hero {
+      padding: 72px 0 48px;
+      background:
+        radial-gradient(circle at 12% 20%, rgba(31, 122, 84, 0.14), transparent 35%),
+        radial-gradient(circle at 88% 10%, rgba(15, 95, 71, 0.1), transparent 30%);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .hero h1 {
+      margin: 20px 0 12px;
+      font-size: clamp(32px, 5vw, 56px);
+      line-height: 1.15;
+      letter-spacing: -1px;
+    }
+    .hero p { max-width: 720px; color: var(--muted); font-size: 17px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 40px; }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 4px 14px rgba(24, 66, 51, 0.05);
+    }
+    .stat strong { display: block; font-size: 26px; color: var(--primary); }
+    .stat span { color: var(--muted); font-size: 13px; }
+    section { padding: 48px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+    .section-head h2 { margin: 0; font-size: 28px; }
+    .section-head p { margin: 6px 0 0; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .card.featured { border-color: var(--primary); box-shadow: 0 16px 40px rgba(31, 122, 84, 0.16); }
+    .tag {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 21px; }
+    .card .stack { color: var(--primary); font-size: 13px; font-weight: 700; margin-bottom: 12px; }
+    .card p { color: var(--muted); font-size: 14px; }
+    .points { padding-left: 18px; margin: 14px 0 0; color: var(--text); font-size: 14px; }
+    .points li { margin-bottom: 6px; }
+    .code {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 14px;
+      padding: 20px 22px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 13px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+    .downloads { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .download {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 20px;
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+    .download strong { font-size: 15px; }
+    .download small { color: var(--muted); }
+    .download button {
+      margin-top: 6px;
+      padding: 9px 14px;
+      border: none;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    footer { padding: 32px 0 48px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); }
+    @media (max-width: 860px) {
+      .grid, .downloads { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .section-head { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">陈琪 <span>/ 面试项目展示</span></div>
+      <a class="btn" href="https://github.com/chenqi714/my-first-project" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">2026 · 面试加分项目集</div>
+      <h1>用可运行的项目讲清楚<br />工程能力与业务理解</h1>
+      <p>这里汇总了三个可展示项目：AI 非遗定制平台、肉类食品溯源平台、规则聊天机器人。每个项目都经过构建与运行验证，并附有逐文件用途、运行方式、输出结果和展示风险说明。</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#projects">查看项目</a>
+        <a class="btn-secondary" href="report.md">打开检查报告</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>3</strong><span>可展示项目</span></div>
+        <div class="stat"><strong>2</strong><span>完成构建验证</span></div>
+        <div class="stat"><strong>100%</strong><span>现场降级可演示</span></div>
+        <div class="stat"><strong>6</strong><span>核心接口实测通过</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>项目一览</h2>
+          <p>建议主推云织非遗；溯源平台展示全栈建模；小AI 展示基础工程能力。</p>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card featured">
+          <span class="tag">主推</span>
+          <h3>云织非遗</h3>
+          <div class="stack">Vue 3 · Express · DeepSeek · 熔断器 · SHA-256 存证</div>
+          <p>AI 非遗文创定制平台，覆盖首页、定制、订单、智能客服和数字导购。</p>
+          <ul class="points">
+            <li>模拟断网可触发熔断降级，保证现场演示不中断</li>
+            <li>订单生成 SHA-256 哈希，体现确权与可信设计</li>
+            <li>前后端均实测启动成功，接口返回 200</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>东软肉类食品溯源平台</h3>
+          <div class="stack">Vue 3 · Spring Boot · MyBatis · Redis · Neo4j</div>
+          <p>覆盖养殖、屠宰、批发、零售四环节的全链路溯源管理端。</p>
+          <ul class="points">
+            <li>数据大屏、企业管理、批次管理、溯源码查询</li>
+            <li>后端已编译并启动，登录与省份接口实测通过</li>
+            <li>演示前需准备 Redis/MySQL/Neo4j</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>小AI</h3>
+          <div class="stack">Python · Flask · 规则引擎 · 多模型 API 适配</div>
+          <p>轻量级聊天机器人，包含 Web 界面、留言板与三家大模型 API 适配器。</p>
+          <ul class="points">
+            <li>训练脚本与 Flask 接口均实测运行成功</li>
+            <li>适合讲解从规则匹配到 API 接入的演进</li>
+            <li>展示前需修正肯定词误匹配与文档口径</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>现场演示要点</h2>
+          <p>把“能跑”讲成“能稳定演示”，再讲架构取舍。</p>
+        </div>
+      </div>
+      <div class="code">云织非遗演示路径：
+首页 → 立即定制 → 输入灵感 → 开启模拟断网 → 熔断降级 → 创建订单 → 订单页 SHA-256 存证
+
+云织非遗接口实测：
+GET  /api/products        → code 200，返回 4 个商品
+POST /api/customize       → status FALLBACK，返回兜底文案与本地图片
+POST /api/orders          → ORD-... + blockchainHash
+GET  /api/orders          → code 200，订单列表可见
+
+肉类溯源接口实测：
+POST /api/admin/login     → admin / 123456，code 200
+GET  /api/province        → 省份列表
+GET  /api/dashboard/stats → Redis 未启动时返回 500（需说明外部依赖）</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>下载源码与报告</h2>
+          <p>源码包已排除依赖、缓存、IDE 配置与真实数据库连接信息。</p>
+        </div>
+      </div>
+      <div class="downloads">
+        <div class="download">
+          <strong>检查与优化报告</strong>
+          <small>逐文件用途、运行输出、展示问题与优化建议</small>
+          <a class="btn-secondary" href="report.md" target="_blank">打开 Markdown</a>
+        </div>
+        <div class="download">
+          <strong>云织非遗源码包</strong>
+          <small>Vue + Express，36 个源码与资源文件</small>
+          <button onclick="downloadZip('yunzhi-source.txt','yunzhi-source.zip')">下载 ZIP</button>
+        </div>
+        <div class="download">
+          <strong>肉类溯源源码包</strong>
+          <small>Vue + Spring Boot，含脱敏配置模板</small>
+          <button onclick="downloadZip('traceability-source.txt','traceability-source.zip')">下载 ZIP</button>
+        </div>
+        <div class="download">
+          <strong>小AI 源码包</strong>
+          <small>Flask + 规则引擎，适合基础能力展示</small>
+          <button onclick="downloadZip('xiaoai-source.txt','xiaoai-source.zip')">下载 ZIP</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      公开仓库：chenqi714/my-first-project · 报告生成于 2026-12-20 · GitHub Pages 需在仓库设置中手动开启。
+    </div>
+  </footer>
+
+  <script>
+    async function downloadZip(encodedPath, fileName) {
+      const res = await fetch(encodedPath);
+      if (!res.ok) {
+        alert('源码包加载失败，请稍后重试。');
+        return;
+      }
+      const text = (await res.text()).trim();
+      const binary = atob(text);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      const url = URL.createObjectURL(new Blob([bytes], { type: 'application/zip' }));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
